@@ -10,9 +10,23 @@ class CartonBingo:
         self.marcados[2][2] = True
 
     def _cargar_carton(self, ruta):
-        with open(ruta, "r") as f:
-            for linea in f:
-                self.matriz.append([int(x) for x in linea.split()])
+        try:
+            with open(ruta, "r") as f:
+                lineas = f.readlines()
+
+            if len(lineas) != 5:
+                raise ValueError(f"El archivo debe tener exactamente 5 filas. Encontradas: {len(lineas)}")
+
+            for i, linea in enumerate(lineas):
+                numeros = [int(x) for x in linea.split()]
+                if len(numeros) != 5:
+                    raise ValueError(f"La fila {i+1} debe tener exactamente 5 números. Encontrados: {len(numeros)}")
+
+                self.matriz.append(numeros)
+        except (ValueError, TypeError) as e:
+            raise ValueError(f"Error de formato en el cartón '{ruta}': {e}")
+        except Exception as e:
+            raise Exception(f"No se pudo leer el archivo '{ruta}': {e}")
 
     def marcar_numero(self, numero):
         for f in range(5):

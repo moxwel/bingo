@@ -56,3 +56,28 @@ class TestCartonBingo(unittest.TestCase):
 
         # Después de marcar todo, el cartón debe ser ganador
         self.assertTrue(carton.es_ganador())
+
+    def test_invalid_file_format(self):
+        """Verifica que se lance una excepción si el archivo tiene un formato inválido."""
+        # Caso 1: Menos filas de las esperadas
+        with open(self.file_path, "w") as f:
+            f.write("1 2 3 4 5\n")
+        
+        with self.assertRaises(ValueError):
+            CartonBingo(self.file_path)
+
+        # Caso 2: Menos columnas en una fila
+        with open(self.file_path, "w") as f:
+            for _ in range(5):
+                f.write("1 2 3 4\n")
+        
+        with self.assertRaises(ValueError):
+            CartonBingo(self.file_path)
+
+        # Caso 3: Contenido no numérico
+        with open(self.file_path, "w") as f:
+            for _ in range(5):
+                f.write("1 2 X 4 5\n")
+        
+        with self.assertRaises(ValueError):
+            CartonBingo(self.file_path)
