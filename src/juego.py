@@ -23,16 +23,16 @@ def jugar_bingo(folder_name="cartolas"):
         entrada = input("Ingrese el número cantado (o 'salir'): ").strip()
 
         if entrada.lower() == 'salir':
-            print("Juego cancelado.")
+            print("    Juego cancelado.")
             break
 
         if not entrada.isdigit() or not (1 <= int(entrada) <= 75):
-            print("Por favor, ingrese un número válido.")
+            print("    Por favor, ingrese un número válido.")
             continue
 
         numero = int(entrada)
         if numero in numeros_cantados:
-            print("Ese número ya salió, juegue otro.")
+            print("    Ese número ya salió, juegue otro.")
             continue
 
         numeros_cantados.add(numero)
