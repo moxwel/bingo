@@ -1,12 +1,13 @@
 import random
 import os
+from src.excepciones import PermisoCarpetaError
 
 def generar_cartones(n, seed, folder_name="cartolas"):
     try:
         os.makedirs(folder_name, exist_ok=True)
     except PermissionError:
         print(f"Error: No tienes permisos para crear la carpeta '{folder_name}'.")
-        return
+        raise PermisoCarpetaError(folder_name, "crear la carpeta")
     except Exception as e:
         print(f"Error inesperado al crear la carpeta: {e}")
         return
@@ -37,6 +38,7 @@ def generar_cartones(n, seed, folder_name="cartolas"):
             f.write(str(seed))
     except PermissionError:
         print(f"Error: No tienes permisos para escribir en la carpeta '{folder_name}'.")
+        raise PermisoCarpetaError(folder_name, "escribir archivos")
     except Exception as e:
         print(f"Error al generar los archivos de cartones: {e}")
 

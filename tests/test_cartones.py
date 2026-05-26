@@ -2,6 +2,7 @@ import unittest
 import os
 import shutil
 from src.cartones import CartonBingo
+from src.excepciones import FormatoCartonInvalidError
 
 class TestCartonBingo(unittest.TestCase):
     """Pruebas para la clase CartonBingo y su lógica interna."""
@@ -63,7 +64,7 @@ class TestCartonBingo(unittest.TestCase):
         with open(self.file_path, "w") as f:
             f.write("1 2 3 4 5\n")
         
-        with self.assertRaises(ValueError):
+        with self.assertRaises(FormatoCartonInvalidError):
             CartonBingo(self.file_path)
 
         # Caso 2: Menos columnas en una fila
@@ -71,7 +72,7 @@ class TestCartonBingo(unittest.TestCase):
             for _ in range(5):
                 f.write("1 2 3 4\n")
         
-        with self.assertRaises(ValueError):
+        with self.assertRaises(FormatoCartonInvalidError):
             CartonBingo(self.file_path)
 
         # Caso 3: Contenido no numérico
@@ -79,5 +80,5 @@ class TestCartonBingo(unittest.TestCase):
             for _ in range(5):
                 f.write("1 2 X 4 5\n")
         
-        with self.assertRaises(ValueError):
+        with self.assertRaises(FormatoCartonInvalidError):
             CartonBingo(self.file_path)

@@ -1,4 +1,5 @@
 import os
+from src.excepciones import FormatoCartonInvalidError
 
 class CartonBingo:
     def __init__(self, ruta_archivo):
@@ -24,7 +25,7 @@ class CartonBingo:
 
                 self.matriz.append(numeros)
         except (ValueError, TypeError) as e:
-            raise ValueError(f"Error de formato en el cartón '{ruta}': {e}")
+            raise FormatoCartonInvalidError(ruta, str(e))
         except Exception as e:
             raise Exception(f"No se pudo leer el archivo '{ruta}': {e}")
 
